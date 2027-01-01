@@ -17,6 +17,15 @@ def test_parser_defaults():
     assert args.timeout == 25
     assert args.workers == 6
     assert args.sort == "latency"
+    assert args.tool_check is True
+
+
+def test_parser_tools_flags():
+    from floop.cli import build_parser
+
+    args = build_parser().parse_args(["--category", "tools", "--no-tool-check"])
+    assert args.category == "tools"
+    assert args.tool_check is False
 
 
 def test_main_without_g4f_is_graceful(monkeypatch):

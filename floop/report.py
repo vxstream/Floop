@@ -12,6 +12,7 @@ Layout written to the output directory::
     categories/image.md|.json
     categories/audio.md|.json
     categories/video.md|.json
+    categories/tools.md|.json   (по живой пробе tool calling: full/partial/text_only)
 """
 
 from __future__ import annotations
@@ -22,7 +23,17 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 from .categories import CATEGORIES, CATEGORY_TITLES
-CATEGORY_FILES = ("all",) + CATEGORIES
+
+CATEGORY_FILES = ("all",) + CATEGORIES + ("tools",)
+
+TOOL_LEVEL_RANK = {"full": 0, "partial": 1, "text_only": 2, "none": 3, "unknown": 4}
+TOOL_LEVEL_TITLES = {
+    "full": "✅ полная поддержка",
+    "partial": "🟡 native, но с огрехами",
+    "text_only": "📝 только текстом/JSON",
+    "none": "❌ нет",
+    "unknown": "❔ не проверялась",
+}
 _STATUS_RANK = {"working": 0, "timeout": 1, "failed": 2, "skipped": 3}
 _MEDALS = ["🥇", "🥈", "🥉"]
 
@@ -47,9 +58,32 @@ def sort_results(results: List[dict], sort: str = "latency") -> List[dict]:
     return sorted(results, key=key)
 
 
+def tool_level(result: dict) -> str:
+    level = result.get("tool_calling_level") or (result.get("tool_calling") or {}).get("level")
+    return level if level in TOOL_LEVEL_RANK else "unknown"
+
+
+def sort_tool_results(results: List[dict]) -> List[dict]:
+    """full → partial → text_only; внутри уровня — по скорости tool-вызова."""
+    def key(r: dict):
+        tc = r.get("tool_calling") or {}
+        latency = tc.get("latency_s")
+        if latency is None:
+            latency = r.get("latency_s")
+        return (TOOL_LEVEL_RANK.get(tool_level(r), 4),
+                latency if latency is not None else float("inf"),
+                r.get("name", "").lower())
+    return sorted(results, key=key)
+
+
 def category_results(results: List[dict], category: str, sort: str = "latency") -> List[dict]:
     if category == "all":
         items = list(results)
+    elif category == "tools":
+        # Только модели, где проба реально нашла вызов инструмента
+        # (native или текстом). Не проверялось/нет — не сюда.
+        return sort_tool_results(
+            [r for r in results if tool_level(r) in ("full", "partial", "text_only")])
     else:
         items = [r for r in results if category in (r.get("categories") or [])]
     return sort_results(items, sort=sort)
@@ -143,7 +177,60 @@ def _fmt_tps(r: dict) -> str:
     return f"{r['est_tokens_per_sec']:.1f}" if r.get("est_tokens_per_sec") else "—"
 
 
+def _render_tools_md(items: List[dict], payload: dict) -> str:
+    native = [r for r in items if tool_level(r) in ("full", "partial")]
+    lines = [
+        f"# {CATEGORY_TITLES['tools']}",
+        "",
+        f"🕒 Проверка: `{payload['generated_at']}` · g4f `{payload['g4f_version']}` · "
+        f"native tool_calls: **{len(native)}** · показывают вызов текстом: "
+        f"**{len(items) - len(native)}** · всего с признаками tool calling: **{len(items)}**",
+        "",
+        "Проверка полная, в три этапа: модель должна **вызвать инструмент** `get_weather` "
+        "по настоящему API (или текстом/JSON), **передать правильный город** в аргументах, "
+        "а после ответа инструмента — **использовать его результат** в финальном ответе.",
+        "",
+        "| # | Модель | Уровень | Инструмент | Аргументы | Tool-вызов, с | Полный цикл |",
+        "|---|--------|---------|------------|-----------|---------------|-------------|",
+    ]
+    for i, r in enumerate(items):
+        tc = r.get("tool_calling") or {}
+        level = tool_level(r)
+        medal = _MEDALS[i] if i < len(_MEDALS) and level == "full" else str(i + 1)
+        args = tc.get("arguments")
+        args_s = json.dumps(args, ensure_ascii=False) if not isinstance(args, str) else args
+        args_s = (args_s or "—").replace("|", "\\|")[:80]
+        latency = tc.get("latency_s")
+        follow = "✅" if tc.get("followup_ok") else ("❌" if tc.get("followup_ok") is False else "—")
+        lines.append(
+            f"| {medal} | `{r['name']}` | {TOOL_LEVEL_TITLES.get(level, level)} | "
+            f"`{tc.get('called_tool') or '—'}` | {args_s} | "
+            f"{latency:.2f} | {follow} |" if latency is not None else
+            f"| {medal} | `{r['name']}` | {TOOL_LEVEL_TITLES.get(level, level)} | "
+            f"`{tc.get('called_tool') or '—'}` | {args_s} | — | {follow} |"
+        )
+    if not items:
+        lines.append("_Пока ни одна модель не показала вызов инструмента._")
+    problems = [r for r in items if (r.get("tool_calling") or {}).get("error")]
+    if problems:
+        lines += ["", "## ⚠️ Детали по моделям с огрехами", ""]
+        for r in problems:
+            lines.append(f"- `{r['name']}` ({TOOL_LEVEL_TITLES.get(tool_level(r), tool_level(r))}): "
+                         f"{(r.get('tool_calling') or {}).get('error')}")
+    lines += [
+        "",
+        "---",
+        "Сгенерировано [Floop](https://github.com/vxstream/Floop) · "
+        "[все результаты](https://github.com/vxstream/Floop/tree/output) · "
+        "обновление каждые 12 часов",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def render_category_md(category: str, items: List[dict], payload: dict) -> str:
+    if category == "tools":
+        return _render_tools_md(items, payload)
     title = CATEGORY_TITLES.get(category, category)
     working = [r for r in items if r.get("status") == "working"]
     broken = [r for r in items if r.get("status") != "working"]
@@ -280,9 +367,13 @@ def write_outputs(
             "generated_at": payload["generated_at"],
             "g4f_version": payload["g4f_version"],
             "total": len(items),
-            "working": sum(1 for r in items if r.get("status") == "working"),
+            "working": (payload["by_category"].get("tools", {}).get("working")
+                        if cat == "tools" else
+                        sum(1 for r in items if r.get("status") == "working")),
             "results": items,
         }
+        if cat == "tools":
+            cat_payload["tool_levels"] = payload["by_category"].get("tools", {}).get("levels")
         (cats_dir / f"{cat}.json").write_text(
             json.dumps(cat_payload, ensure_ascii=False, indent=2), encoding="utf-8")
         (cats_dir / f"{cat}.md").write_text(

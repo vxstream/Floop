@@ -16,8 +16,8 @@ BASE = "https://raw.githubusercontent.com/vxstream/Floop/output/categories"
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--need", choices=["text", "vision", "image", "audio", "video"],
-                        default="text", help="Что должна уметь модель")
+    parser.add_argument("--need", choices=["text", "vision", "image", "audio", "video", "tools"],
+                        default="text", help="Что должна уметь модель (tools — tool calling)")
     parser.add_argument("--max-seconds", type=float, default=None,
                         help="Не медленнее, чем N секунд на ответ")
     parser.add_argument("--min-tps", type=float, default=None,

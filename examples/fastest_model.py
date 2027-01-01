@@ -20,7 +20,7 @@ BASE = "https://raw.githubusercontent.com/vxstream/Floop/output/categories"
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("category", nargs="?", default="all",
-                        choices=["all", "text", "vision", "image", "audio", "video"],
+                        choices=["all", "text", "vision", "image", "audio", "video", "tools"],
                         help="Категория (по умолчанию: all)")
     parser.add_argument("--top", type=int, default=1, help="Сколько моделей показать")
     args = parser.parse_args()

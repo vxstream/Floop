@@ -26,8 +26,8 @@ from dynamic_pick_and_use import ask_g4f  # noqa: E402  (тот же вызов,
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--need", choices=["text", "vision", "image", "audio", "video"],
-                        default="text", help="Категория задачи")
+    parser.add_argument("--need", choices=["text", "vision", "image", "audio", "video", "tools"],
+                        default="text", help="Категория задачи (tools — цепочка по уровню tool calling)")
     parser.add_argument("--prompt", default="Reply with exactly: OK", help="Что спросить у моделей")
     parser.add_argument("--image", default=None, help="Картинка для vision: URL/путь/data:...")
     parser.add_argument("--limit", type=int, default=3,

@@ -37,6 +37,7 @@
 | **🎨 Изображения** | генерация картинок | [📄 image.md](https://github.com/vxstream/Floop/blob/output/categories/image.md) · [JSON](https://github.com/vxstream/Floop/blob/output/categories/image.json) |
 | **🔊 Аудио** | TTS / речь | [📄 audio.md](https://github.com/vxstream/Floop/blob/output/categories/audio.md) · [JSON](https://github.com/vxstream/Floop/blob/output/categories/audio.json) |
 | **🎬 Видео** | генерация видео | [📄 video.md](https://github.com/vxstream/Floop/blob/output/categories/video.md) · [JSON](https://github.com/vxstream/Floop/blob/output/categories/video.json) |
+| **🔧 Tool calling** | вызовы функций для агентов (проверяется вживую, в 3 этапа) | [📄 tools.md](https://github.com/vxstream/Floop/blob/output/categories/tools.md) · [JSON](https://github.com/vxstream/Floop/blob/output/categories/tools.json) |
 
 Машиночитаемые файлы: [`results.json`](https://github.com/vxstream/Floop/blob/output/results.json) ·
 [`summary.json`](https://github.com/vxstream/Floop/blob/output/summary.json) ·
@@ -96,6 +97,9 @@ python examples/dynamic_pick_and_use.py --need text --prompt "Придумай h
 # 2) топ-1 отвалилась? автоматически пробует следующую рабочую
 python examples/dynamic_fallback.py --need text --prompt "Напиши короткий стих про осень" --limit 3
 
+# агент с инструментами? динамически выбрать лучшую по tool calling:
+python examples/dynamic_pick_and_use.py --need tools --prompt "Какая погода в Париже? Используй инструменты."
+
 # 3) поиск по живому каталогу (g4f даже не нужен)
 python examples/dynamic_search.py gemini --only-working
 python examples/dynamic_search.py --category vision --max-seconds 10 --json
@@ -118,12 +122,13 @@ python -m floop --no-live --out ./output # офлайн-каталог в output
 
 | Флаг | Что делает |
 |---|---|
-| `--category text\|vision\|image\|audio\|video\|all` | проверять только одну категорию |
+| `--category text\|vision\|image\|audio\|video\|tools\|all` | проверять только одну категорию (`tools` — чат-модели с проверкой вызовов функций) |
 | `--models a,b,c` | конкретные модели через запятую |
 | `--timeout 25` | таймаут одного запроса, сек |
 | `--workers 6` | сколько проверок параллельно |
 | `--retries 1` | повторные попытки при ошибке |
 | `--sort latency\|tps\|name` | сортировка: по скорости, ток/с или имени |
+| `--no-tool-check` | не проверять tool calling (быстрее; по умолчанию включено для text/vision) |
 | `--list` / `--no-live` | каталог без живых запросов |
 
 ## 🧭 Как это устроено
@@ -141,6 +146,14 @@ g4f (PyPI)
   Vision-модели также считаются текстовыми, а «первичная» категория решает, как их проверять вживую.
 - **Проверка** — минимальный запрос (`Reply with exactly: OK`; для vision — с картинкой 1×1,
   для image — генерация маленькой картинки). Замеряется время ответа и грубая скорость (~ток/с).
+- **🔧 Tool calling проверяется полностью**, а не «по паспорту»: модели даётся инструмент
+  `get_weather(city)`, и она должна (1) **вызвать его по API** (`tool_calls`, сначала с форсированным
+  `tool_choice`, потом с `auto`; вызов текстом/JSON тоже засчитывается, но отдельно), (2) **передать
+  правильный город** в аргументах, (3) **использовать результат инструмента** в финальном ответе.
+  Итог по каждой модели: `full` ✅ / `partial` 🟡 (native-вызов есть, но с огрехами) /
+  `text_only` 📝 (только текстовый формат) / нет. Отдельная категория
+  [tools](https://github.com/vxstream/Floop/blob/output/categories/tools.md) собирает всех, у кого
+  признаки tool calling нашлись, — для агентов бери оттуда модели с уровнем `full`.
 - **Сортировка** — рабочие модели идут первыми, от самой быстрой; не ответившие — списком ниже
   с причиной (таймаут / сеть / авторизация / нет провайдера…).
 - **Дельта** — каждая проверка сравнивается с предыдущей: видно, какие модели «ожили» и «отвалились»

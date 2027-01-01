@@ -15,10 +15,12 @@ def test_ping_model_with_stubbed_probe(monkeypatch):
     from floop import checker
 
     monkeypatch.setitem(checker.PROBE_BY_CATEGORY, "text", ("chat", lambda name: "OK"))
-    result = ping_model(_model())
+    result = ping_model(_model(), tool_check=False)
     assert result["status"] == "working"
     assert result["latency_s"] is not None and result["latency_s"] >= 0
     assert result["response_preview"] == "OK"
+    assert result["tool_calling_level"] == "unknown"  # проверка отключена
+    assert result["supports_tool_calling"] is False
 
 
 def test_check_models_records_failures_not_exceptions():
