@@ -10,7 +10,7 @@ on:
       category:
         description: "Категория моделей"
         type: choice
-        options: [all, text, vision, image, audio, video]
+        options: [all, text, vision, image, audio, video, tools]
         default: all
       models:
         description: "Конкретные модели через запятую (пусто = по категории)"

@@ -108,6 +108,23 @@ def test_working_models_filter_and_sort(cache_env):
     assert all(r["status"] == "working" for r in _catalogue.working_models(SAMPLE))
 
 
+def test_tools_category_sorting_in_examples():
+    data = {
+        "category": "tools",
+        "results": [
+            {"name": "text-fast", "status": "working", "latency_s": 0.5,
+             "tool_calling_level": "text_only", "tool_calling": {"level": "text_only", "latency_s": 0.5}},
+            {"name": "full-slow", "status": "working", "latency_s": 5.0,
+             "tool_calling_level": "full", "tool_calling": {"level": "full", "latency_s": 5.0}},
+            {"name": "full-fast", "status": "working", "latency_s": 6.0,
+             "tool_calling_level": "full", "tool_calling": {"level": "full", "latency_s": 2.0}},
+        ],
+    }
+    ordered = _catalogue.working_models(data)
+    assert [r["name"] for r in ordered] == ["full-fast", "full-slow", "text-fast"]
+    assert _catalogue.pick_best(data)["name"] == "full-fast"
+
+
 def test_dynamic_search_main(cache_env, monkeypatch, capsys):
     calls = []
     monkeypatch.setattr(urllib.request, "urlopen", _fake_urlopen(SAMPLE, calls))

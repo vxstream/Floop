@@ -27,7 +27,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="?", default="",
                         help="Подстрока для поиска в имени модели или провайдере")
-    parser.add_argument("--category", choices=["all", "text", "vision", "image", "audio", "video"],
+    parser.add_argument("--category", choices=["all", "text", "vision", "image", "audio", "video", "tools"],
                         default="all", help="Категория каталога (по умолчанию: all)")
     parser.add_argument("--only-working", action="store_true", help="Только модели со статусом working")
     parser.add_argument("--max-seconds", type=float, default=None, help="Не медленнее, чем N секунд")
@@ -77,7 +77,9 @@ def main(argv=None) -> int:
         tps = f"~{r['est_tokens_per_sec']} ток/с" if r.get("est_tokens_per_sec") else "—"
         cats = ",".join(r.get("categories") or [])
         providers = ", ".join(r.get("providers") or []) or r.get("base_provider") or "—"
-        print(f"{mark} {r['name']:<28} [{cats:<22}] {latency} · {tps:<12} · {providers}")
+        tool = r.get("tool_calling_level")
+        tool_s = f" · 🔧{tool}" if tool in ("full", "partial", "text_only") else ""
+        print(f"{mark} {r['name']:<28} [{cats:<22}] {latency} · {tps:<12} · {providers}{tool_s}")
     if len(results) > len(shown):
         print(f"… и ещё {len(results) - len(shown)} (увеличь --limit или добавь --json для полного списка)")
     return 0

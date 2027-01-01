@@ -105,6 +105,23 @@ def sort_models(models: list[dict]) -> list[dict]:
     return sorted(models, key=key)
 
 
+TOOL_LEVEL_RANK = {"full": 0, "partial": 1, "text_only": 2, "none": 3, "unknown": 4}
+
+
+def sort_tool_models(models: list[dict]) -> list[dict]:
+    """Для категории tools: сначала полная native поддержка, внутри — по скорости вызова."""
+    def key(r: dict):
+        tc = r.get("tool_calling") or {}
+        latency = tc.get("latency_s")
+        if latency is None:
+            latency = r.get("latency_s")
+        level = r.get("tool_calling_level") or tc.get("level") or "unknown"
+        return (TOOL_LEVEL_RANK.get(level, 4),
+                latency if latency is not None else float("inf"),
+                (r.get("name") or "").lower())
+    return sorted(models, key=key)
+
+
 def working_models(data: dict, *, max_seconds: float | None = None,
                    min_tps: float | None = None,
                    name_contains: str | None = None) -> list[dict]:
@@ -117,6 +134,8 @@ def working_models(data: dict, *, max_seconds: float | None = None,
     if name_contains:
         needle = name_contains.lower()
         out = [r for r in out if needle in (r.get("name") or "").lower()]
+    if data.get("category") == "tools":
+        return sort_tool_models(out)
     return sort_models(out)
 
 

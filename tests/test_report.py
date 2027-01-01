@@ -1,6 +1,13 @@
 import json
 
-from floop.report import build_payload, build_summary, sort_results, write_outputs
+from floop.report import (
+    build_payload,
+    build_summary,
+    category_results,
+    sort_results,
+    tool_level,
+    write_outputs,
+)
 
 
 def _result(name, status, latency=None, categories=("text",), providers=("Pollinations",)):

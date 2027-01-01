@@ -33,8 +33,9 @@ def build_parser() -> argparse.ArgumentParser:
         description="Проверяльщик моделей g4f: скорость, доступность, категории.",
     )
     p.add_argument("--out", default="output", help="Куда писать результаты (по умолчанию: output/)")
-    p.add_argument("--category", choices=["all", *CATEGORIES], default="all",
-                   help="Проверять только одну категорию (по умолчанию: все модели)")
+    p.add_argument("--category", choices=["all", *CATEGORIES, "tools"], default="all",
+                   help="Проверять только одну категорию (по умолчанию: все модели). "
+                        "tools — только чат-модели, с полной проверкой tool calling")
     p.add_argument("--models", default="",
                    help="Список моделей через запятую (например: gpt-4o-mini,flux). "
                         "Имеет приоритет над --category.")
@@ -48,6 +49,9 @@ def build_parser() -> argparse.ArgumentParser:
                    help="Проверить не больше N моделей (0 = без лимита)")
     p.add_argument("--sort", choices=["latency", "tps", "name"], default="latency",
                    help="Сортировка рабочих моделей: по времени ответа, токам/с или имени")
+    p.add_argument("--no-tool-check", dest="tool_check", action="store_false",
+                   help="Не проверять tool calling (быстрее; по умолчанию проверка включена "
+                        "для текстовых и vision-моделей)")
     p.add_argument("--no-live", action="store_true",
                    help="Только каталог моделей, без живых запросов (быстро, офлайн)")
     p.add_argument("--list", action="store_true",
@@ -87,6 +91,10 @@ def main(argv=None) -> int:
         if missing:
             print(f"⚠️  Не нашёл в каталоге g4f: {', '.join(missing)} (проверяю как есть)")
         selected = [by_name.get(n) or n for n in wanted]
+    elif args.category == "tools":
+        # Tool calling есть смысл проверять только у чат-моделей;
+        # генераторы картинок/аудио его по API не умеют в принципе.
+        selected = [m for m in catalogue if m.primary_category in ("text", "vision")]
     elif args.category != "all":
         selected = [m for m in catalogue if args.category in m.categories]
     else:
@@ -108,10 +116,13 @@ def main(argv=None) -> int:
             mark = {"working": "✅", "timeout": "⏱️ ", "failed": "❌", "skipped": "⏭️ "}.get(
                 result.get("status"), "?")
             extra = f" {result['latency_s']:.2f}с" if result.get("latency_s") is not None else ""
-            print(f"  [{done}/{total}] {mark} {result['name']}{extra}", flush=True)
+            tool_mark = {"full": " 🔧full", "partial": " 🔧partial",
+                         "text_only": " 🔧text"}.get(result.get("tool_calling_level"), "")
+            print(f"  [{done}/{total}] {mark} {result['name']}{extra}{tool_mark}", flush=True)
 
         results = check_models(selected, timeout=args.timeout, workers=args.workers,
-                               retries=args.retries, on_result=_progress)
+                               retries=args.retries, tool_check=args.tool_check,
+                               on_result=_progress)
 
     previous = None
     if args.previous and Path(args.previous).exists():
@@ -138,7 +149,7 @@ def main(argv=None) -> int:
     working = payload["working"]
     print(f"\n🎉 Готово: работает {working}/{payload['total']} "
           f"(упало {payload['failed']}, пропущено {payload['skipped']})")
-    for cat in ("all",) + CATEGORIES:
+    for cat in ("all",) + CATEGORIES + ("tools",):
         info = payload["by_category"][cat]
         fastest = info["fastest"]
         title = CATEGORY_TITLES[cat]

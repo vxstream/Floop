@@ -21,6 +21,8 @@ CATEGORY_TITLES = {
     "image": "Генерация изображений",
     "audio": "Аудио / TTS",
     "video": "Видео",
+    # Не категория реестра, а проверенная пробой способность (см. checker.probe_tool_calling).
+    "tools": "🔧 Tool calling (вызовы функций)",
 }
 # Most specific first: wins when several categories apply.
 PRIMARY_PRIORITY: Tuple[str, ...] = ("video", "image", "audio", "vision", "text")

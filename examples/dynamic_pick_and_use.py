@@ -78,8 +78,8 @@ def ask_g4f(model_name: str, need: str, prompt: str, image: str | None,
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--need", choices=["text", "vision", "image", "audio", "video"],
-                        default="text", help="Категория задачи")
+    parser.add_argument("--need", choices=["text", "vision", "image", "audio", "video", "tools"],
+                        default="text", help="Категория задачи (tools — лучшая по tool calling)")
     parser.add_argument("--prompt", default="Reply with exactly: OK", help="Что спросить у модели")
     parser.add_argument("--image", default=None,
                         help="Картинка для vision: URL, путь или data:... (по умолчанию 1x1 PNG)")
@@ -112,6 +112,8 @@ def main(argv=None) -> int:
             return 1
 
     print(f"🎯 Выбрана динамически: {describe(model)}")
+    if model.get("tool_calling_level") not in (None, "unknown"):
+        print(f"   🔧 Tool calling: {model['tool_calling_level']}")
     print(f"💬 Вопрос: {args.prompt!r}")
 
     try:
