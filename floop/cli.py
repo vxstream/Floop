@@ -13,8 +13,16 @@ from .checker import check_models, skipped_result
 
 def _g4f_version() -> str:
     try:
+        from importlib.metadata import version
+
+        return version("g4f")
+    except Exception:
+        pass
+    try:
         import g4f
-        return str(getattr(g4f, "version", None) or getattr(g4f, "__version__", "unknown"))
+
+        value = getattr(g4f, "__version__", None)
+        return value if isinstance(value, str) and value else "unknown"
     except Exception:
         return "unknown"
 
