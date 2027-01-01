@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Floop logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C3AED"/>
+      <stop offset="0.55" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- rounded tile -->
+  <rect x="16" y="16" width="480" height="480" rx="118" fill="url(#bg)"/>
+  <ellipse cx="256" cy="128" rx="330" ry="170" fill="#ffffff" opacity="0.10"/>
+
+  <!-- speed lines -->
+  <g stroke="#ffffff" stroke-width="22" stroke-linecap="round" opacity="0.55">
+    <line x1="72" y1="196" x2="142" y2="196"/>
+    <line x1="52" y1="256" x2="132" y2="256"/>
+    <line x1="72" y1="316" x2="142" y2="316"/>
+  </g>
+
+  <!-- the loop (lemniscate) -->
+  <path d="M256 256
+           C256 196 306 156 356 156
+           C410 156 444 196 444 256
+           C444 316 410 356 356 356
+           C306 356 256 316 256 256
+           C256 196 206 156 156 156
+           C102 156 68 196 68 256
+           C68 316 102 356 156 356
+           C206 356 256 316 256 256 Z"
+        fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round"/>
+
+  <!-- speed bolt in the middle -->
+  <polygon points="282,168 214,282 254,282 224,352 312,232 268,232" fill="url(#bolt)" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+</svg>

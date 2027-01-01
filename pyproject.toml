@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floop"
+version = "0.1.0"
+description = "Проверяльщик моделей g4f: доступность, скорость ответа и категории (text/vision/image/audio/video)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["g4f>=8.0"]
+
+[project.scripts]
+floop = "floop.cli:main"
+
+[tool.setuptools]
+packages = ["floop"]
