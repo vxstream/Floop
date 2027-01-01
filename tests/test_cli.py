@@ -1,3 +1,14 @@
+def test_g4f_version_is_plain_string():
+    import importlib.util
+
+    if importlib.util.find_spec("g4f") is None:
+        return
+    from floop.cli import _g4f_version
+
+    value = _g4f_version()
+    assert value and "<module" not in value and "object at" not in value
+
+
 def test_parser_defaults():
     from floop.cli import build_parser
 
