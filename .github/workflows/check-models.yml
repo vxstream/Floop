@@ -1,0 +1,109 @@
+name: Check g4f models
+
+# Каждые 12 часов проверяем все модели g4f и публикуем результаты
+# в отдельную ветку `output` (код остаётся в main).
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+    inputs:
+      category:
+        description: "Категория моделей"
+        type: choice
+        options: [all, text, vision, image, audio, video]
+        default: all
+      models:
+        description: "Конкретные модели через запятую (пусто = по категории)"
+        type: string
+        default: ""
+      timeout:
+        description: "Таймаут одного запроса, сек"
+        type: number
+        default: 25
+      workers:
+        description: "Параллельных проверок"
+        type: number
+        default: 6
+      retries:
+        description: "Повторных попыток при ошибке"
+        type: number
+        default: 0
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check-models-output
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Download previous results (delta + history)
+        continue-on-error: true
+        run: |
+          mkdir -p previous
+          base="https://raw.githubusercontent.com/${{ github.repository }}/output"
+          curl -fsSL "$base/results.json"   -o previous/results.json   || true
+          curl -fsSL "$base/history.jsonl"  -o previous/history.jsonl  || true
+
+      - name: Run checker
+        env:
+          CATEGORY: ${{ inputs.category }}
+          MODELS: ${{ inputs.models }}
+          TIMEOUT: ${{ inputs.timeout }}
+          WORKERS: ${{ inputs.workers }}
+          RETRIES: ${{ inputs.retries }}
+        run: |
+          set -euo pipefail
+          ARGS=(--out results
+                --timeout "${TIMEOUT:-25}"
+                --workers "${WORKERS:-6}"
+                --retries "${RETRIES:-0}")
+          if [ -n "${MODELS:-}" ]; then
+            ARGS+=(--models "$MODELS")
+          else
+            ARGS+=(--category "${CATEGORY:-all}")
+          fi
+          [ -f previous/results.json ]  && ARGS+=(--previous previous/results.json)
+          [ -f previous/history.jsonl ] && ARGS+=(--history-file previous/history.jsonl)
+          python -m floop "${ARGS[@]}"
+
+      - name: Step summary
+        if: always()
+        run: |
+          if [ -f results/README.md ]; then
+            cat results/README.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Publish results to `output` branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          rm -rf publish && mkdir publish
+          cp -r results/. publish/
+          cd publish
+          git init -b output .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898267+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "📊 Проверка моделей g4f — $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          # Каждый запуск — свежий коммит-«снапшот» ветки output (без раздувания истории)
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:output
