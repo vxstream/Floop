@@ -9,7 +9,7 @@ description = "Проверяльщик моделей g4f: доступност
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-dependencies = ["g4f>=8.0"]
+dependencies = ["g4f>=9.3.4"]
 
 [project.scripts]
 floop = "floop.cli:main"
