@@ -121,6 +121,26 @@ def build_payload(
     by_category = {}
     for cat in CATEGORY_FILES:
         items = category_results(results, cat, sort=sort)
+        if cat == "tools":
+            native = [r for r in items if tool_level(r) in ("full", "partial")]
+
+            def _tool_latency(r):
+                tc = r.get("tool_calling") or {}
+                return tc.get("latency_s") if tc.get("latency_s") is not None else r.get("latency_s")
+
+            with_latency = [r for r in native if _tool_latency(r) is not None]
+            fastest_tool = min(with_latency, key=_tool_latency) if with_latency else None
+            by_category[cat] = {
+                "total": len(items),
+                "working": len(native),  # native tool_calls работают
+                "fastest": (
+                    {"name": fastest_tool["name"], "latency_s": _tool_latency(fastest_tool)}
+                    if fastest_tool else None
+                ),
+                "levels": {lvl: sum(1 for r in items if tool_level(r) == lvl)
+                           for lvl in ("full", "partial", "text_only")},
+            }
+            continue
         fastest = _fastest(items)
         by_category[cat] = {
             "total": len(items),
