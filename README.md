@@ -82,7 +82,30 @@ python examples/pick_for_task.py --need image --max-seconds 10
 python examples/local_g4f_check.py             # проверить модель вживую через сам g4f
 ```
 
-### 3. Проверить модели самому, локально
+### 3. Динамические примеры: скачал каталог → выбрал → спросил
+
+Эти скрипты **не содержат названий моделей**: в рантайме скачивают свежий
+каталог из ветки `output` (кэш — в `~/.cache/floop/`, TTL 1 час, `--refresh` — заново),
+выбирают самую быструю рабочую под задачу и **сразу вызывают её через g4f**:
+
+```bash
+# 1) скачать каталог → выбрать топ-модель → спросить её
+python examples/dynamic_pick_and_use.py --need vision --prompt "Что на картинке? Одним словом"
+python examples/dynamic_pick_and_use.py --need text --prompt "Придумай haiku про осень" --max-seconds 5
+
+# 2) топ-1 отвалилась? автоматически пробует следующую рабочую
+python examples/dynamic_fallback.py --need text --prompt "Напиши короткий стих про осень" --limit 3
+
+# 3) поиск по живому каталогу (g4f даже не нужен)
+python examples/dynamic_search.py gemini --only-working
+python examples/dynamic_search.py --category vision --max-seconds 10 --json
+```
+
+Общий загрузчик с кэшем — [`examples/_catalogue.py`](examples/_catalogue.py): его
+можно импортировать в свой код (`load_category("vision")`, `pick_best(data)`) —
+или просто скопировать три функции `load_json`/`working_models`/`pick_best` в свой скрипт.
+
+### 4. Проверить модели самому, локально
 
 ```bash
 pip install -r requirements.txt          # нужен только g4f
