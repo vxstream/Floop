@@ -1,0 +1,3294 @@
+{
+  "generated_at": "2027-01-02T18:06:02Z",
+  "g4f_version": "9.3.4",
+  "sort": "latency",
+  "category_filter": "all",
+  "models_filter": "",
+  "total": 80,
+  "working": 32,
+  "failed": 48,
+  "skipped": 0,
+  "by_category": {
+    "all": {
+      "total": 80,
+      "working": 32,
+      "fastest": {
+        "name": "gemini-3.5-flash-lite",
+        "latency_s": 1.419
+      }
+    },
+    "text": {
+      "total": 72,
+      "working": 29,
+      "fastest": {
+        "name": "gemini-3.5-flash-lite",
+        "latency_s": 1.419
+      }
+    },
+    "vision": {
+      "total": 6,
+      "working": 2,
+      "fastest": {
+        "name": "gpt-6.2-sol",
+        "latency_s": 3.377
+      }
+    },
+    "image": {
+      "total": 7,
+      "working": 3,
+      "fastest": {
+        "name": "gpt-image",
+        "latency_s": 2.305
+      }
+    },
+    "audio": {
+      "total": 1,
+      "working": 0,
+      "fastest": null
+    },
+    "video": {
+      "total": 0,
+      "working": 0,
+      "fastest": null
+    },
+    "tools": {
+      "total": 8,
+      "working": 1,
+      "fastest": {
+        "name": "gpt-oss-120b",
+        "latency_s": 1.216
+      },
+      "levels": {
+        "full": 0,
+        "partial": 1,
+        "text_only": 7
+      }
+    }
+  },
+  "delta_vs_previous": {
+    "previous_generated_at": "2027-01-02T05:30:01Z",
+    "newly_working": [
+      "gpt-oss-120b",
+      "mistral-small-3.1-24b",
+      "qwen-2.5-coder-32b"
+    ],
+    "newly_broken": [
+      "flux-pro"
+    ],
+    "working_before": 30,
+    "working_after": 32
+  },
+  "results": [
+    {
+      "name": "gemini-3.5-flash-lite",
+      "long_name": "gemini-3.5-flash-lite",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini",
+        "GeminiPro"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 1.419,
+      "chars": 69,
+      "est_tokens": 17,
+      "est_tokens_per_sec": 11.98,
+      "response_preview": "I seem to be encountering an error. Can I try something else for you?",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:15Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+        "checked_at": "2027-01-02T18:00:17Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.1-flash-lite",
+      "long_name": "gemini-3.1-flash-lite",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 1.552,
+      "chars": 69,
+      "est_tokens": 17,
+      "est_tokens_per_sec": 10.95,
+      "response_preview": "I seem to be encountering an error. Can I try something else for you?",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:11Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+        "checked_at": "2027-01-02T18:00:15Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-image",
+      "long_name": "gpt-image",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "OpenAI",
+      "providers": [
+        "PollinationsImage"
+      ],
+      "model_class": "ImageModel",
+      "status": "working",
+      "probe": "image",
+      "latency_s": 2.305,
+      "chars": 15,
+      "est_tokens": 3,
+      "est_tokens_per_sec": 1.3,
+      "response_preview": "image generated",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:59Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "tool check not applicable for image models",
+        "checked_at": "2027-01-02T18:01:01Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-6.2-sol",
+      "long_name": "gpt-6.2-sol",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "GithubCopilot"
+      ],
+      "model_class": "VisionModel",
+      "status": "working",
+      "probe": "chat_vision",
+      "latency_s": 3.377,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.37,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:52Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.526,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:59Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4.5",
+      "long_name": "gpt-4.5",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiChat"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.403,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.35,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:44Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.408,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:51Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "r1-1776",
+      "long_name": "r1-1776",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Perplexity AI",
+      "providers": [
+        "Together",
+        "Perplexity"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.422,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.34,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:34Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.415,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:04:41Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4.1",
+      "long_name": "gpt-4.1",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiChat"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.426,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.34,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:39Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.582,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:46Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4o",
+      "long_name": "gpt-4o",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiChat"
+      ],
+      "model_class": "VisionModel",
+      "status": "working",
+      "probe": "chat_vision",
+      "latency_s": 3.485,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.3,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:45Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.645,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:52Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-auto",
+      "long_name": "gemini-auto",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.527,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.27,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:32Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.533,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:39Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "grok-3-r1",
+      "long_name": "grok-3-r1",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "x.ai",
+      "providers": [
+        "Grok"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.549,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.25,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:09Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.425,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:02:16Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "deepseek-r1",
+      "long_name": "deepseek-r1",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "DeepSeek",
+      "providers": [
+        "Pollinations",
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.628,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.21,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:04Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 6.505,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:14Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4",
+      "long_name": "gpt-4",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "Yqcloud",
+        "OpenaiChat"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 3.73,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.14,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:35Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.61,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:42Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sdxl-turbo",
+      "long_name": "sdxl-turbo",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Stability AI",
+      "providers": [
+        "HuggingFaceMedia",
+        "PollinationsImage"
+      ],
+      "model_class": "ImageModel",
+      "status": "working",
+      "probe": "image",
+      "latency_s": 6.549,
+      "chars": 15,
+      "est_tokens": 3,
+      "est_tokens_per_sec": 0.46,
+      "response_preview": "image generated",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:41Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "tool check not applicable for image models",
+        "checked_at": "2027-01-02T18:04:48Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.3-70b",
+      "long_name": "llama-3.3-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.722,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:04Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 14.824,
+        "followup_latency_s": 7.701,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:35Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwen-2.5-coder-32b",
+      "long_name": "qwen-2.5-coder-32b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together",
+        "HuggingChat"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.771,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:30Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 9.072,
+        "followup_latency_s": 7.777,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:55Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "mistral-small-3.1-24b",
+      "long_name": "mistral-small-3.1-24b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Mistral AI",
+      "providers": [
+        "Pollinations"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.943,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:08Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 8.624,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:03:24Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-4-scout",
+      "long_name": "llama-4-scout",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Pollinations",
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.99,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:06Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 8.408,
+        "followup_latency_s": 7.401,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:30Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-1b",
+      "long_name": "llama-3.2-1b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.115,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.12,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:38Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 9.578,
+        "followup_latency_s": 8.448,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:04Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwq-32b",
+      "long_name": "qwq-32b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together",
+        "HuggingChat"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.62,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.12,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:18Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 8.141,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:04:34Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-3b",
+      "long_name": "llama-3.2-3b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.783,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.11,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:38Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 10.583,
+        "followup_latency_s": 9.372,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:07Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-2-7b",
+      "long_name": "llama-2-7b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.924,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.11,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:10Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 9.762,
+        "followup_latency_s": 9.704,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:02:38Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3-8b",
+      "long_name": "llama-3-8b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 9.291,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.11,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:10Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 8.604,
+        "followup_latency_s": 9.899,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:02:38Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.6-flash",
+      "long_name": "gemini-3.6-flash",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 10.409,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.1,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:24Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+        "checked_at": "2027-01-02T18:00:35Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.5-flash-thinking",
+      "long_name": "gemini-3.5-flash-thinking",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 10.74,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.09,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:15Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "ResponseStatusError: Response 400: )]}' 103 [[\"er\",null,null,null,null,400,null,null,null,3],[\"di\",13],[\"af.httprm\",13,\"8915532790029073092\",13]] 25 [[\"e\",4,null,null,139]] (identical request failed recently; retry in 10s)",
+        "checked_at": "2027-01-02T18:00:25Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.5-flash-thinking-lite",
+      "long_name": "gemini-3.5-flash-thinking-lite",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 11.815,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.08,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:17Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "ResponseStatusError: Response 400: )]}' 104 [[\"er\",null,null,null,null,400,null,null,null,3],[\"di\",16],[\"af.httprm\",15,\"-7936608894464773899\",11]] 25 [[\"e\",4,null,null,140]] (identical request failed recently; retry in 10s)",
+        "checked_at": "2027-01-02T18:00:29Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.8-flash",
+      "long_name": "gemini-3.8-flash",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini",
+        "GeminiPro"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 13.613,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.07,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:29Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+        "checked_at": "2027-01-02T18:00:43Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.5-flash",
+      "long_name": "gemini-3.5-flash",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 16.245,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.06,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:14Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\". (identical request failed recently; retry in 10s)",
+        "checked_at": "2027-01-02T18:00:32Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-flash-lite",
+      "long_name": "gemini-flash-lite",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 18.087,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.06,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:33Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+        "checked_at": "2027-01-02T18:00:51Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.7-flash",
+      "long_name": "gemini-3.7-flash",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 18.358,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.05,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:25Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+        "checked_at": "2027-01-02T18:00:45Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "flux",
+      "long_name": "flux",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Black Forest Labs",
+      "providers": [
+        "HuggingFaceMedia",
+        "PollinationsImage",
+        "Together",
+        "HuggingSpace"
+      ],
+      "model_class": "ImageModel",
+      "status": "working",
+      "probe": "image",
+      "latency_s": 23.788,
+      "chars": 15,
+      "est_tokens": 3,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "image generated",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:09Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "tool check not applicable for image models",
+        "checked_at": "2027-01-02T18:00:33Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.1-8b",
+      "long_name": "llama-3.1-8b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 26.649,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.04,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:30Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 9.566,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:03:06Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-oss-120b",
+      "long_name": "openai/gpt-oss-120b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "Together",
+        "OpenRouter",
+        "Groq"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 76.86,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.01,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:01:01Z",
+      "tool_calling": {
+        "level": "partial",
+        "mode": "native",
+        "supported": true,
+        "called_tool": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}",
+        "tool_name_ok": true,
+        "arguments_ok": true,
+        "followup_ok": false,
+        "latency_s": 1.216,
+        "followup_latency_s": 10.407,
+        "error": "Follow-up answer did not use the tool result (no '21')",
+        "checked_at": "2027-01-02T18:02:30Z"
+      },
+      "tool_calling_level": "partial",
+      "supports_tool_calling": true
+    },
+    {
+      "name": "agent-tools",
+      "long_name": "Agent Tools (MCP)",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "g4f",
+      "providers": [
+        "AgentTools"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:00:50Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:00:50Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4.1-mini",
+      "long_name": "gpt-4.1-mini",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiChat"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:01:43Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:01:43Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "grok-2",
+      "long_name": "grok-2",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "x.ai",
+      "providers": [
+        "Grok"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:03:22Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:03:22Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "grok-3",
+      "long_name": "grok-3",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "x.ai",
+      "providers": [
+        "Grok"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:04:14Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:04:14Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "nemotron-70b",
+      "long_name": "nemotron-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Nvidia",
+      "providers": [
+        "Together",
+        "HuggingChat"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:05:10Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:05:10Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwen-2.5-vl-72b",
+      "long_name": "qwen-2.5-vl-72b",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:06:02Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:06:02Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "aria",
+      "long_name": "aria",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Opera",
+      "providers": [
+        "OperaAria"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "ClientResponseError: 401, message='Unauthorized', url='https://oauth2.opera-api.com/oauth2/v1/token/'",
+      "attempts": 1,
+      "checked_at": "2027-01-02T17:59:58Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:03Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "command-a",
+      "long_name": "command-a",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "CohereForAI",
+      "providers": [
+        "HuggingSpace"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T17:59:58Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:04Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "command-r",
+      "long_name": "command-r",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "CohereForAI",
+      "providers": [],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T17:59:58Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:04Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "command-r-plus",
+      "long_name": "command-r-plus",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "CohereForAI",
+      "providers": [],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T17:59:58Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:04Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "command-r7b",
+      "long_name": "command-r7b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "CohereForAI",
+      "providers": [
+        "HuggingSpace"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T17:59:58Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:04Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "dall-e-3",
+      "long_name": "dall-e-3",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiAccount",
+        "BingCreateImages"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "MissingAuthError: OpenaiAccount: browser login failed: Failed to start shared Chrome on port 51625: [2460:2513:0102/180007.428062:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\") [2460:246",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:03Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:24Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "deepseek-r1-distill-llama-70b",
+      "long_name": "deepseek-r1-distill-llama-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "DeepSeek",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "MissingRequirementsError: Install \"browser_cookie3\" package",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:04Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:04Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "deepseek-r1-distill-qwen-1.5b",
+      "long_name": "deepseek-r1-distill-qwen-1.5b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "DeepSeek",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:04Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:11Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "deepseek-r1-distill-qwen-14b",
+      "long_name": "deepseek-r1-distill-qwen-14b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "DeepSeek",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:04Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:11Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "deepseek-v3",
+      "long_name": "deepseek-v3",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "DeepSeek",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:04Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "flux-kontext",
+      "long_name": "flux-kontext",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Black Forest Labs",
+      "providers": [
+        "Pollinations",
+        "Together"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: HTML content",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:11Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:11Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "flux-pro",
+      "long_name": "flux-pro",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Black Forest Labs",
+      "providers": [
+        "PollinationsImage",
+        "Together"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Add a \"api_key\"",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:11Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:15Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3-pro-preview",
+      "long_name": "gemini-3-pro-preview",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "GeminiCLI"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:11Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:11Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.1-pro",
+      "long_name": "gemini-3.1-pro",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:14Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:14Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gemini-3.8-pro",
+      "long_name": "gemini-3.8-pro",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Google",
+      "providers": [
+        "Gemini"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "MissingAuthError: Gemini session is unauthenticated; model 'gemini-3.8-pro' would fall back to Flash",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:32Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:32Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4.1-nano",
+      "long_name": "gpt-4.1-nano",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "Pollinations"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:43Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:44Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4o-mini",
+      "long_name": "gpt-4o-mini",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiChat",
+        "ChatGPT",
+        "Surfsense"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:46Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4o-mini-tts",
+      "long_name": "gpt-4o-mini-tts",
+      "categories": [
+        "audio"
+      ],
+      "primary_category": "audio",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenAIFM"
+      ],
+      "model_class": "AudioModel",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:51Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:51Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-6-luna",
+      "long_name": "gpt-6-luna",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "DuckDuckGo"
+      ],
+      "model_class": "VisionModel",
+      "status": "failed",
+      "probe": "chat_vision",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:51Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "long_name": "gpt-6.1-terra",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "GithubCopilot"
+      ],
+      "model_class": "VisionModel",
+      "status": "failed",
+      "probe": "chat_vision",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:51Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "hermes-2-dpo",
+      "long_name": "hermes-2-dpo",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "NousResearch",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:09Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:10Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "kimi-k2",
+      "long_name": "moonshotai/Kimi-K2-Instruct",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "kimi.com",
+      "providers": [
+        "Groq"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:09Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-2-70b",
+      "long_name": "llama-2-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "PaymentRequiredError: Error 402: Error 402: Model 'llama-2-70b' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https://api.airforce/models.",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:09Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:10Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3-70b",
+      "long_name": "llama-3-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "PaymentRequiredError: Error 402: Error 402: Model 'llama-3-70b' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https://api.airforce/models.",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:10Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:10Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.1-405b",
+      "long_name": "llama-3.1-405b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "PaymentRequiredError: Error 402: Error 402: Model 'llama-3.1-405b-instruct' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https://api.airforce/models.",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:16Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:16Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.1-70b",
+      "long_name": "llama-3.1-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:16Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:18Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-11b",
+      "long_name": "llama-3.2-11b",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "VisionModel",
+      "status": "failed",
+      "probe": "chat_vision",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:38Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:38Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-90b",
+      "long_name": "llama-3.2-90b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:04Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:04Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-4-maverick",
+      "long_name": "llama-4-maverick",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "PaymentRequiredError: Error 402: Error 402: Model 'llama-4-maverick' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https://api.airforce/models.",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:06Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:06Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "meta-ai",
+      "long_name": "meta-ai",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta",
+      "providers": [
+        "MetaAI"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "ResponseStatusError: Response 403: Fetch home failed",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:07Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:07Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "mistral-7b",
+      "long_name": "mistral-7b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Mistral AI",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Add a \"api_key\"",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:07Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:07Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "mistral-nemo",
+      "long_name": "mistral-nemo",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Mistral AI",
+      "providers": [],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "PaymentRequiredError: Error 402: Error 402: Model 'mistral-nemo' requires an active subscription or a positive Pay-As-You-Go balance. Subscribe or top up at https://api.airforce/dashboard, or pick a free model from https://api.airforce/models.",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:07Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:08Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "mistral-small-24b",
+      "long_name": "mistral-small-24b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Mistral AI",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:08Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:08Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "mixtral-8x7b",
+      "long_name": "mixtral-8x7b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Mistral AI",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:24Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:24Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "phi-3.5-mini",
+      "long_name": "phi-3.5-mini",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Microsoft",
+      "providers": [],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:30Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:30Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwen-3-235b",
+      "long_name": "qwen-3-235b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:55Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:03:55Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwen-3-32b",
+      "long_name": "qwen-3-32b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:55Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:05:56Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sd-3.5-large",
+      "long_name": "sd-3.5-large",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Stability AI",
+      "providers": [
+        "HuggingFaceMedia",
+        "HuggingSpace"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "ClientResponseError: 503, message='Service Unavailable', url='https://stabilityai-stable-diffusion-3-5-large.hf.space/gradio_api/call/infer'",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:41Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:41Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sonar",
+      "long_name": "sonar",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Perplexity AI",
+      "providers": [
+        "PerplexityApi"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:48Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:49Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sonar-pro",
+      "long_name": "sonar-pro",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Perplexity AI",
+      "providers": [
+        "PerplexityApi"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:49Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:49Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sonar-reasoning",
+      "long_name": "sonar-reasoning",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Perplexity AI",
+      "providers": [
+        "PerplexityApi"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Add a \"api_key\"",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:49Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:49Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sonar-reasoning-pro",
+      "long_name": "sonar-reasoning-pro",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Perplexity AI",
+      "providers": [
+        "PerplexityApi"
+      ],
+      "model_class": "Model",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:49Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:49Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    }
+  ]
+}

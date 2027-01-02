@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "label": "моделей работает",
+  "message": "32/80",
+  "color": "brightgreen",
+  "generated_at": "2027-01-02T18:06:02Z",
+  "g4f_version": "9.3.4",
+  "working": 32,
+  "total": 80,
+  "failed": 48,
+  "skipped": 0,
+  "by_category": {
+    "all": {
+      "total": 80,
+      "working": 32,
+      "fastest": {
+        "name": "gemini-3.5-flash-lite",
+        "latency_s": 1.419
+      }
+    },
+    "text": {
+      "total": 72,
+      "working": 29,
+      "fastest": {
+        "name": "gemini-3.5-flash-lite",
+        "latency_s": 1.419
+      }
+    },
+    "vision": {
+      "total": 6,
+      "working": 2,
+      "fastest": {
+        "name": "gpt-6.2-sol",
+        "latency_s": 3.377
+      }
+    },
+    "image": {
+      "total": 7,
+      "working": 3,
+      "fastest": {
+        "name": "gpt-image",
+        "latency_s": 2.305
+      }
+    },
+    "audio": {
+      "total": 1,
+      "working": 0,
+      "fastest": null
+    },
+    "video": {
+      "total": 0,
+      "working": 0,
+      "fastest": null
+    },
+    "tools": {
+      "total": 8,
+      "working": 1,
+      "fastest": {
+        "name": "gpt-oss-120b",
+        "latency_s": 1.216
+      },
+      "levels": {
+        "full": 0,
+        "partial": 1,
+        "text_only": 7
+      }
+    }
+  }
+}

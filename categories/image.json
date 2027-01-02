@@ -1,0 +1,297 @@
+{
+  "category": "image",
+  "generated_at": "2027-01-02T18:06:02Z",
+  "g4f_version": "9.3.4",
+  "total": 7,
+  "working": 3,
+  "results": [
+    {
+      "name": "gpt-image",
+      "long_name": "gpt-image",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "OpenAI",
+      "providers": [
+        "PollinationsImage"
+      ],
+      "model_class": "ImageModel",
+      "status": "working",
+      "probe": "image",
+      "latency_s": 2.305,
+      "chars": 15,
+      "est_tokens": 3,
+      "est_tokens_per_sec": 1.3,
+      "response_preview": "image generated",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:59Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "tool check not applicable for image models",
+        "checked_at": "2027-01-02T18:01:01Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sdxl-turbo",
+      "long_name": "sdxl-turbo",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Stability AI",
+      "providers": [
+        "HuggingFaceMedia",
+        "PollinationsImage"
+      ],
+      "model_class": "ImageModel",
+      "status": "working",
+      "probe": "image",
+      "latency_s": 6.549,
+      "chars": 15,
+      "est_tokens": 3,
+      "est_tokens_per_sec": 0.46,
+      "response_preview": "image generated",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:41Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "tool check not applicable for image models",
+        "checked_at": "2027-01-02T18:04:48Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "flux",
+      "long_name": "flux",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Black Forest Labs",
+      "providers": [
+        "HuggingFaceMedia",
+        "PollinationsImage",
+        "Together",
+        "HuggingSpace"
+      ],
+      "model_class": "ImageModel",
+      "status": "working",
+      "probe": "image",
+      "latency_s": 23.788,
+      "chars": 15,
+      "est_tokens": 3,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "image generated",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:09Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "tool check not applicable for image models",
+        "checked_at": "2027-01-02T18:00:33Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "dall-e-3",
+      "long_name": "dall-e-3",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiAccount",
+        "BingCreateImages"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "MissingAuthError: OpenaiAccount: browser login failed: Failed to start shared Chrome on port 51625: [2460:2513:0102/180007.428062:ERROR:dbus/bus.cc:405] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are \"tcp\" and on UNIX \"unix\") [2460:246",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:03Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:24Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "flux-kontext",
+      "long_name": "flux-kontext",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Black Forest Labs",
+      "providers": [
+        "Pollinations",
+        "Together"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: HTML content",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:11Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:11Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "flux-pro",
+      "long_name": "flux-pro",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Black Forest Labs",
+      "providers": [
+        "PollinationsImage",
+        "Together"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Add a \"api_key\"",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:11Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:15Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "sd-3.5-large",
+      "long_name": "sd-3.5-large",
+      "categories": [
+        "image"
+      ],
+      "primary_category": "image",
+      "base_provider": "Stability AI",
+      "providers": [
+        "HuggingFaceMedia",
+        "HuggingSpace"
+      ],
+      "model_class": "ImageModel",
+      "status": "failed",
+      "probe": "image",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "error",
+      "error": "ClientResponseError: 503, message='Service Unavailable', url='https://stabilityai-stable-diffusion-3-5-large.hf.space/gradio_api/call/infer'",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:04:41Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:04:41Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "category": "vision",
+  "generated_at": "2027-01-02T18:06:02Z",
+  "g4f_version": "9.3.4",
+  "total": 6,
+  "working": 2,
+  "results": [
+    {
+      "name": "gpt-6.2-sol",
+      "long_name": "gpt-6.2-sol",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "GithubCopilot"
+      ],
+      "model_class": "VisionModel",
+      "status": "working",
+      "probe": "chat_vision",
+      "latency_s": 3.377,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.37,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:52Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.526,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:59Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-4o",
+      "long_name": "gpt-4o",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenaiChat"
+      ],
+      "model_class": "VisionModel",
+      "status": "working",
+      "probe": "chat_vision",
+      "latency_s": 3.485,
+      "chars": 32,
+      "est_tokens": 8,
+      "est_tokens_per_sec": 2.3,
+      "response_preview": "Sign up and repeat your request.",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:45Z",
+      "tool_calling": {
+        "level": "none",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": 3.645,
+        "followup_latency_s": null,
+        "error": "Model answered without calling any tool",
+        "checked_at": "2027-01-02T18:00:52Z"
+      },
+      "tool_calling_level": "none",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwen-2.5-vl-72b",
+      "long_name": "qwen-2.5-vl-72b",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "timeout",
+      "probe": "none",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "timeout",
+      "error": "Provider did not answer within 25s",
+      "attempts": 0,
+      "checked_at": "2027-01-02T18:06:02Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "timeout",
+        "checked_at": "2027-01-02T18:06:02Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-6-luna",
+      "long_name": "gpt-6-luna",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "DuckDuckGo"
+      ],
+      "model_class": "VisionModel",
+      "status": "failed",
+      "probe": "chat_vision",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:51Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "gpt-6.1-terra",
+      "long_name": "gpt-6.1-terra",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "OpenAI",
+      "providers": [
+        "GithubCopilot"
+      ],
+      "model_class": "VisionModel",
+      "status": "failed",
+      "probe": "chat_vision",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:51Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:09Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-11b",
+      "long_name": "llama-3.2-11b",
+      "categories": [
+        "text",
+        "vision"
+      ],
+      "primary_category": "vision",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "VisionModel",
+      "status": "failed",
+      "probe": "chat_vision",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "auth",
+      "error": "MissingAuthError: Error 401: Error 401: Sign in required: anonymous API access is disabled. Create a free account and an API key at https://g4f.dev/members.html and send it as \"Authorization: Bearer g4f_...\".",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:38Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:02:38Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    }
+  ]
+}

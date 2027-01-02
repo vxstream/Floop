@@ -1,0 +1,49 @@
+{
+  "category": "audio",
+  "generated_at": "2027-01-02T18:06:02Z",
+  "g4f_version": "9.3.4",
+  "total": 1,
+  "working": 0,
+  "results": [
+    {
+      "name": "gpt-4o-mini-tts",
+      "long_name": "gpt-4o-mini-tts",
+      "categories": [
+        "audio"
+      ],
+      "primary_category": "audio",
+      "base_provider": "OpenAI",
+      "providers": [
+        "OpenAIFM"
+      ],
+      "model_class": "AudioModel",
+      "status": "failed",
+      "probe": "chat",
+      "latency_s": null,
+      "chars": 0,
+      "est_tokens": 0,
+      "est_tokens_per_sec": null,
+      "response_preview": "",
+      "error_type": "rate_limit",
+      "error": "RateLimitError: Response 429: {\"type\": \"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1015/\", \"title\": \"Error 1015: You are being rate limited\", \"status\": 429, \"detail\": \"You are being rate-limited by the website owner's configuration.\", \"in",
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:00:51Z",
+      "tool_calling": {
+        "level": "unknown",
+        "mode": "none",
+        "supported": false,
+        "called_tool": null,
+        "arguments": null,
+        "tool_name_ok": false,
+        "arguments_ok": false,
+        "followup_ok": null,
+        "latency_s": null,
+        "followup_latency_s": null,
+        "error": "skipped: primary probe failed",
+        "checked_at": "2027-01-02T18:00:51Z"
+      },
+      "tool_calling_level": "unknown",
+      "supports_tool_calling": false
+    }
+  ]
+}

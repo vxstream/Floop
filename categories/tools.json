@@ -1,0 +1,332 @@
+{
+  "category": "tools",
+  "generated_at": "2027-01-02T18:06:02Z",
+  "g4f_version": "9.3.4",
+  "total": 8,
+  "working": 1,
+  "results": [
+    {
+      "name": "gpt-oss-120b",
+      "long_name": "openai/gpt-oss-120b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "OpenAI",
+      "providers": [
+        "Together",
+        "OpenRouter",
+        "Groq"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 76.86,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.01,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:01:01Z",
+      "tool_calling": {
+        "level": "partial",
+        "mode": "native",
+        "supported": true,
+        "called_tool": "get_weather",
+        "arguments": "{\"city\": \"Paris\"}",
+        "tool_name_ok": true,
+        "arguments_ok": true,
+        "followup_ok": false,
+        "latency_s": 1.216,
+        "followup_latency_s": 10.407,
+        "error": "Follow-up answer did not use the tool result (no '21')",
+        "checked_at": "2027-01-02T18:02:30Z"
+      },
+      "tool_calling_level": "partial",
+      "supports_tool_calling": true
+    },
+    {
+      "name": "llama-4-scout",
+      "long_name": "llama-4-scout",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Pollinations",
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.99,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:06Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 8.408,
+        "followup_latency_s": 7.401,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:30Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3-8b",
+      "long_name": "llama-3-8b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 9.291,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.11,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:10Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 8.604,
+        "followup_latency_s": 9.899,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:02:38Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "qwen-2.5-coder-32b",
+      "long_name": "qwen-2.5-coder-32b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Qwen",
+      "providers": [
+        "Together",
+        "HuggingChat"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.771,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:30Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 9.072,
+        "followup_latency_s": 7.777,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:55Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-1b",
+      "long_name": "llama-3.2-1b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.115,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.12,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:38Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 9.578,
+        "followup_latency_s": 8.448,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:04Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-2-7b",
+      "long_name": "llama-2-7b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.924,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.11,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:10Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 9.762,
+        "followup_latency_s": 9.704,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:02:38Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.2-3b",
+      "long_name": "llama-3.2-3b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [
+        "Together"
+      ],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 8.783,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.11,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:02:38Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 10.583,
+        "followup_latency_s": 9.372,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:07Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    },
+    {
+      "name": "llama-3.3-70b",
+      "long_name": "llama-3.3-70b",
+      "categories": [
+        "text"
+      ],
+      "primary_category": "text",
+      "base_provider": "Meta Llama",
+      "providers": [],
+      "model_class": "Model",
+      "status": "working",
+      "probe": "chat",
+      "latency_s": 7.722,
+      "chars": 2,
+      "est_tokens": 1,
+      "est_tokens_per_sec": 0.13,
+      "response_preview": "OK",
+      "error_type": null,
+      "error": null,
+      "attempts": 1,
+      "checked_at": "2027-01-02T18:03:04Z",
+      "tool_calling": {
+        "level": "text_only",
+        "mode": "text",
+        "supported": false,
+        "called_tool": "get_weather",
+        "arguments": "{}",
+        "tool_name_ok": true,
+        "arguments_ok": false,
+        "followup_ok": true,
+        "latency_s": 14.824,
+        "followup_latency_s": 7.701,
+        "error": "Arguments did not contain city=Paris",
+        "checked_at": "2027-01-02T18:03:35Z"
+      },
+      "tool_calling_level": "text_only",
+      "supports_tool_calling": false
+    }
+  ],
+  "tool_levels": {
+    "full": 0,
+    "partial": 1,
+    "text_only": 7
+  }
+}
